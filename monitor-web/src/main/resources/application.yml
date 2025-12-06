@@ -50,6 +50,14 @@ spring:
     deserialization:
       fail-on-unknown-properties: false
 
+# SpringDoc OpenAPI configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
 mybatis:
   type-aliases-package: com.solar.monitor.common.model
   configuration:
