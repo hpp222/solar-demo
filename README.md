@@ -1,15 +1,15 @@
-# Solar Monitor Demo - Java 8 SpringBoot 项目
+# Solar Monitor Demo - Java 21 SpringBoot 项目
 
-这是一个基于Java 8和SpringBoot 2.3的阳台光伏储能监控平台演示项目,专门用于演示**Java升级最佳实践**。
+这是一个基于Java 21和SpringBoot 3.2的阳台光伏储能监控平台演示项目。
 
 ## 项目特点
 
-- ✅ **Java 8 + SpringBoot 2.3** - 经典老版本技术栈
+- ✅ **Java 21 + SpringBoot 3.2** - 现代化技术栈
 - ✅ **多模块父子工程** - 真实项目结构(common/service/web)
 - ✅ **内嵌H2数据库** - 无需安装MySQL,开箱即用
-- ✅ **包含典型升级问题** - 依赖过期、方法弃用、参数兼容性等
-- ✅ **完整的REST API** - 包含Swagger文档
+- ✅ **完整的REST API** - 包含SpringDoc OpenAPI 3文档
 - ✅ **一键启动** - `mvn spring-boot:run` 即可运行
+- ✅ **已从 Java 8 成功升级** - 参见 RUNTIME_TEST_REPORT.md
 
 ## 项目结构
 
@@ -32,8 +32,8 @@
 
 ### 前置要求
 
-- Java 8 (JDK 1.8)
-- Maven 3.3+
+- Java 21 (Amazon Corretto 21 或 OpenJDK 21)
+- Maven 3.8+
 
 ### 本地运行
 
@@ -51,7 +51,8 @@ mvn spring-boot:run
 
 访问:
 - API: http://localhost:8080
-- Swagger: http://localhost:8080/swagger-ui.html
+- SpringDoc UI: http://localhost:8080/swagger-ui.html
+- API Docs: http://localhost:8080/v3/api-docs
 - H2控制台: http://localhost:8080/h2-console
 
 ### Amazon Linux 2023 部署
@@ -62,7 +63,7 @@ mvn spring-boot:run
 
 ```bash
 # 安装依赖
-sudo dnf install -y java-1.8.0-amazon-corretto-devel maven
+sudo dnf install -y java-21-amazon-corretto-devel maven
 
 # 运行应用
 mvn clean package -DskipTests
@@ -237,14 +238,14 @@ logging:
 
 | 组件 | 版本 | 说明 |
 |------|------|------|
-| Java | 1.8 | 需升级到17或21 |
-| SpringBoot | 2.3.12 | 需升级到3.x |
-| MyBatis | 2.1.4 | 需同步升级 |
-| Guava | 23.0 | 存在deprecated方法 |
-| Jackson | 2.11.4 | 行为变化 |
-| Lombok | 1.18.12 | 需升级 |
-| Swagger | 2.9.2 | 需迁移到SpringDoc |
-| H2 Database | 1.4.200 | 内嵌数据库 |
+| Java | 21 | 现代 LTS 版本 |
+| SpringBoot | 3.2.1 | 最新稳定版 |
+| MyBatis | 3.0.3 | Spring Boot 3 兼容 |
+| Guava | 33.0.0-jre | 最新版本 |
+| Jackson | 2.16.1 | 支持 java.time |
+| Lombok | 1.18.30 | Java 21 支持 |
+| SpringDoc | 2.3.0 | OpenAPI 3 文档 |
+| H2 Database | 2.2.224 | 内嵌数据库 |
 
 ## 许可证
 
