@@ -1,3 +1,4 @@
+# Spring Boot 2.x Web Configuration
 server:
   port: 8080
   servlet:
@@ -6,6 +7,7 @@ server:
       charset: UTF-8
       enabled: true
       force: true
+  # Tomcat configuration - some properties changed in Spring Boot 3.x
   tomcat:
     uri-encoding: UTF-8
     max-threads: 200
@@ -41,6 +43,7 @@ spring:
       schema-locations: classpath:schema.sql
       data-locations: classpath:data.sql
 
+  # Jackson configuration - defaults changed in Spring Boot 3.x
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: UTC
@@ -56,6 +59,7 @@ mybatis:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
 
+# Actuator endpoints - configuration changed in Spring Boot 3.x
 management:
   endpoints:
     web:

@@ -7,6 +7,8 @@ import java.io.IOException;
 
 /**
  * JSON utility class
+ * Uses Guava's Strings which has deprecated methods
+ * Jackson ObjectMapper configuration will change in newer versions
  */
 public class JsonUtils {
 
@@ -30,6 +32,7 @@ public class JsonUtils {
      * Parse JSON string to object
      */
     public static <T> T fromJson(String json, Class<T> clazz) {
+        // Using Guava's Strings.isNullOrEmpty() which is deprecated in newer versions
         if (Strings.isNullOrEmpty(json)) {
             return null;
         }
@@ -56,6 +59,7 @@ public class JsonUtils {
 
     /**
      * Check if string is valid JSON
+     * Uses deprecated Guava methods
      */
     public static boolean isValidJson(String json) {
         if (Strings.isNullOrEmpty(json)) {

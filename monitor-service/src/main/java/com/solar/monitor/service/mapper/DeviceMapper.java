@@ -6,6 +6,7 @@ import java.util.List;
 
 /**
  * Device MyBatis Mapper
+ * Note: @Mapper annotation usage may change in Spring Boot 3.x
  */
 @Mapper
 public interface DeviceMapper {

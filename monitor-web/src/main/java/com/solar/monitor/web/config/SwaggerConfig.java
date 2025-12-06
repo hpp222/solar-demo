@@ -13,6 +13,11 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 /**
  * Swagger 2 Configuration
+ * MAJOR UPGRADE ISSUE:
+ * - Springfox Swagger 2 is deprecated and not compatible with Spring Boot 3.x
+ * - Need to migrate to springdoc-openapi (OpenAPI 3.0)
+ * - @EnableSwagger2 annotation removed in newer versions
+ * - Docket configuration API changed
  */
 @Configuration
 @EnableSwagger2

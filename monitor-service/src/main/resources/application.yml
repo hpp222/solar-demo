@@ -1,3 +1,5 @@
+# Spring Boot 2.x Configuration
+# Note: Some properties deprecated in Spring Boot 3.x
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver

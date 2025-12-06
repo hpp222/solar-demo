@@ -16,6 +16,9 @@ import java.util.stream.Collectors;
 
 /**
  * Global Exception Handler
+ * UPGRADE ISSUE:
+ * - javax.servlet.* packages renamed to jakarta.servlet.* in Spring Boot 3.x
+ * - This is one of the major breaking changes
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -34,6 +37,7 @@ public class GlobalExceptionHandler {
 
     /**
      * Handle validation exceptions
+     * Validation API behavior changed in Spring Boot 3.x
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)

@@ -1,3 +1,4 @@
+
 package com.solar.monitor.web.controller;
 
 import com.solar.monitor.common.model.Device;
@@ -16,6 +17,10 @@ import java.util.List;
 
 /**
  * Device REST Controller
+ * Contains upgrade pain points:
+ * 1. Swagger annotations deprecated in newer versions (should use OpenAPI 3)
+ * 2. @RequestMapping patterns changed in Spring 6
+ * 3. @Autowired field injection discouraged (should use constructor injection)
  */
 @Api(tags = "Device Management")
 @RestController
@@ -24,6 +29,10 @@ public class DeviceController {
 
     private static final Logger logger = LoggerFactory.getLogger(DeviceController.class);
 
+    /**
+     * Field injection - not recommended in newer Spring versions
+     * Should use constructor injection instead
+     */
     @Autowired
     private DeviceService deviceService;
 
@@ -77,6 +86,7 @@ public class DeviceController {
 
     /**
      * Create device
+     * @Valid annotation behavior changed in Spring Boot 3.x
      */
     @ApiOperation("Create new device")
     @PostMapping

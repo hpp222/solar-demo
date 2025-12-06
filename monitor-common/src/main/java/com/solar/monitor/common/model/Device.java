@@ -34,6 +34,7 @@ public class Device implements Serializable {
 
     /**
      * Calculate efficiency percentage
+     * This method will have compatibility issues when upgrading
      */
     public Double calculateEfficiency(Double ratedPower) {
         if (ratedPower == null || ratedPower == 0) {

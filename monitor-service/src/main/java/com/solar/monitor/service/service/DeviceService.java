@@ -21,6 +21,10 @@ import java.util.stream.Collectors;
 
 /**
  * Device Service
+ * Contains multiple upgrade pain points:
+ * 1. Guava Cache usage (deprecated methods)
+ * 2. Date API usage (should migrate to java.time)
+ * 3. @PostConstruct and @Autowired annotations behavior changes in Spring 6
  */
 @Service
 public class DeviceService {
@@ -30,11 +34,15 @@ public class DeviceService {
     @Autowired
     private DeviceMapper deviceMapper;
 
-
+    /**
+     * Guava Cache - Usage pattern changed in newer versions
+     * CacheBuilder methods deprecated or removed
+     */
     private Cache<Long, Device> deviceCache;
 
     @PostConstruct
     public void init() {
+        // Guava Cache initialization - some methods deprecated
         deviceCache = CacheBuilder.newBuilder()
                 .maximumSize(1000)
                 .expireAfterWrite(10, TimeUnit.MINUTES)
@@ -53,6 +61,7 @@ public class DeviceService {
 
     /**
      * Get device by ID with cache
+     * Guava Cache.getIfPresent() usage might change
      */
     public Device getDeviceById(Long id) {
         // Try cache first
@@ -89,14 +98,17 @@ public class DeviceService {
 
     /**
      * Get online devices
+     * Uses Guava Lists which might have compatibility issues
      */
     public List<Device> getOnlineDevices() {
         List<Device> allDevices = deviceMapper.findByStatus("ONLINE");
+        // Using Guava Lists.newArrayList() - deprecated in newer versions
         return Lists.newArrayList(allDevices);
     }
 
     /**
      * Create new device
+     * Uses deprecated Date API
      */
     public Device createDevice(Device device) {
         if (device == null) {
@@ -106,6 +118,7 @@ public class DeviceService {
         // Validate device
         validateDevice(device);
 
+        // Set timestamps using deprecated Date API
         Date now = DateUtils.now();
         device.setInstallDate(now);
         device.setLastUpdateTime(now);
@@ -174,6 +187,7 @@ public class DeviceService {
 
     /**
      * Get device statistics
+     * Uses Stream API which works but could be optimized in newer Java versions
      */
     public DeviceStatistics getStatistics() {
         List<Device> allDevices = deviceMapper.findAll();

@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Main application entry point
+ * Note: @SpringBootApplication component scanning behavior changed in Spring Boot 3.x
  */
 @SpringBootApplication(scanBasePackages = "com.solar.monitor")
 @MapperScan("com.solar.monitor.service.mapper")

@@ -7,6 +7,7 @@ import java.util.Date;
 
 /**
  * Date utility class
+ * Contains methods that will have issues when upgrading to Java 17/21
  */
 public class DateUtils {
 
@@ -14,6 +15,8 @@ public class DateUtils {
 
     /**
      * Format date to string
+     * Uses SimpleDateFormat which has thread-safety issues
+     * Should be replaced with DateTimeFormatter in Java 8+
      */
     public static String format(Date date) {
         return format(date, DEFAULT_PATTERN);
@@ -23,11 +26,13 @@ public class DateUtils {
         if (date == null) {
             return null;
         }
+        // Using Apache Commons Lang3 DateFormatUtils (deprecated in newer versions)
         return DateFormatUtils.format(date, pattern);
     }
 
     /**
      * Parse string to date
+     * SimpleDateFormat is not thread-safe
      */
     public static Date parse(String dateStr) throws ParseException {
         return parse(dateStr, DEFAULT_PATTERN);
@@ -43,6 +48,7 @@ public class DateUtils {
 
     /**
      * Get current timestamp
+     * Date API will be deprecated in favor of java.time in newer versions
      */
     public static Date now() {
         return new Date();
@@ -50,6 +56,7 @@ public class DateUtils {
 
     /**
      * Add days to date
+     * Uses deprecated Date methods
      */
     @SuppressWarnings("deprecation")
     public static Date addDays(Date date, int days) {
