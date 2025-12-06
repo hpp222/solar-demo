@@ -1,12 +1,10 @@
 package com.solar.monitor.common.utils;
 
-import org.apache.commons.lang3.time.DateFormatUtils;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
- * Date utility class
+ * Date utility class using java.time API
  */
 public class DateUtils {
 
@@ -15,49 +13,45 @@ public class DateUtils {
     /**
      * Format date to string
      */
-    public static String format(Date date) {
-        return format(date, DEFAULT_PATTERN);
+    public static String format(LocalDateTime dateTime) {
+        return format(dateTime, DEFAULT_PATTERN);
     }
 
-    public static String format(Date date, String pattern) {
-        if (date == null) {
+    public static String format(LocalDateTime dateTime, String pattern) {
+        if (dateTime == null) {
             return null;
         }
-        return DateFormatUtils.format(date, pattern);
+        return dateTime.format(DateTimeFormatter.ofPattern(pattern));
     }
 
     /**
      * Parse string to date
      */
-    public static Date parse(String dateStr) throws ParseException {
+    public static LocalDateTime parse(String dateStr) {
         return parse(dateStr, DEFAULT_PATTERN);
     }
 
-    public static Date parse(String dateStr, String pattern) throws ParseException {
+    public static LocalDateTime parse(String dateStr, String pattern) {
         if (dateStr == null || dateStr.isEmpty()) {
             return null;
         }
-        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
-        return sdf.parse(dateStr);
+        return LocalDateTime.parse(dateStr, DateTimeFormatter.ofPattern(pattern));
     }
 
     /**
      * Get current timestamp
      */
-    public static Date now() {
-        return new Date();
+    public static LocalDateTime now() {
+        return LocalDateTime.now();
     }
 
     /**
      * Add days to date
      */
-    @SuppressWarnings("deprecation")
-    public static Date addDays(Date date, int days) {
-        if (date == null) {
+    public static LocalDateTime addDays(LocalDateTime dateTime, int days) {
+        if (dateTime == null) {
             return null;
         }
-        Date newDate = new Date(date.getTime());
-        newDate.setDate(newDate.getDate() + days);
-        return newDate;
+        return dateTime.plusDays(days);
     }
 }

@@ -2,7 +2,7 @@ package com.solar.monitor.common.model;
 
 import lombok.Data;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * Solar device entity
@@ -21,8 +21,8 @@ public class Device implements Serializable {
     private String status; // ONLINE, OFFLINE, FAULT
     private Double currentPower; // Current power output in kW
     private Double totalEnergy; // Total energy generated in kWh
-    private Date installDate;
-    private Date lastUpdateTime;
+    private LocalDateTime installDate;
+    private LocalDateTime lastUpdateTime;
     private String firmwareVersion;
 
     /**

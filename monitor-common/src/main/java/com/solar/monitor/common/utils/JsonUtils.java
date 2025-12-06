@@ -2,7 +2,7 @@ package com.solar.monitor.common.utils;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.common.base.Strings;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.io.IOException;
 
 /**
@@ -11,6 +11,10 @@ import java.io.IOException;
 public class JsonUtils {
 
     private static final ObjectMapper objectMapper = new ObjectMapper();
+
+    static {
+        objectMapper.registerModule(new JavaTimeModule());
+    }
 
     /**
      * Convert object to JSON string
@@ -30,7 +34,7 @@ public class JsonUtils {
      * Parse JSON string to object
      */
     public static <T> T fromJson(String json, Class<T> clazz) {
-        if (Strings.isNullOrEmpty(json)) {
+        if (json == null || json.isEmpty()) {
             return null;
         }
         try {
@@ -58,7 +62,7 @@ public class JsonUtils {
      * Check if string is valid JSON
      */
     public static boolean isValidJson(String json) {
-        if (Strings.isNullOrEmpty(json)) {
+        if (json == null || json.isEmpty()) {
             return false;
         }
         try {
