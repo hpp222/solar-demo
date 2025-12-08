@@ -1,10 +1,13 @@
 package com.solar.monitor.common.exception;
 
+import java.io.Serial;
+
 /**
  * Business exception
  */
 public class BusinessException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private Integer code;
